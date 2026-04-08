@@ -1,0 +1,18 @@
+# Godot 4
+.godot/
+*.uid
+
+# Export presets (uncomment if you don't want to track them)
+# export_presets.cfg
+
+# Import cache
+*.import
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
