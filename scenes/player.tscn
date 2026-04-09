@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcufdoh7silq2"]
+
+[ext_resource type="SpriteFrames" uid="uid://xv637hluo4bj" path="res://assets/sprites/00_Humans/archer_frames.tres" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dpyeo5ka1glre" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
+radius = 32.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+
+[node name="Player" type="CharacterBody2D" unique_id=2142893545]
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1440573368]
+sprite_frames = ExtResource("1_3vyb7")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834037931]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="HideDetector" type="Area2D" parent="." unique_id=812893677]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideDetector" unique_id=1585751921]
+shape = SubResource("CircleShape2D_qhqgy")
+
+[node name="DoorDetector" type="Area2D" parent="." unique_id=782893155]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDetector" unique_id=598437625]
+shape = SubResource("RectangleShape2D_dqkch")

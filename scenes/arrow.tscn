@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bc7yml6xnqk5b"]
+
+[ext_resource type="Script" uid="uid://fajvsw03buca" path="res://scripts/arrow.gd" id="1_umosx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23jat"]
+size = Vector2(14, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8ifc"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ckq1"]
+size = Vector2(6, 4)
+
+[node name="Arrow" type="Area2D" unique_id=898009842]
+script = ExtResource("1_umosx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1144279872]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=615591448]
+shape = SubResource("RectangleShape2D_23jat")
+
+[node name="HeadshotZone" type="Area2D" parent="." unique_id=1424398439]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadshotZone" unique_id=1058120874]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_q8ifc")
+
+[node name="BodyZone" type="Area2D" parent="." unique_id=149926291]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyZone" unique_id=375115733]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_7ckq1")
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=1478034643]
+wait_time = 3.0
+one_shot = true

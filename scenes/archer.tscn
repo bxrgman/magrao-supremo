@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b2x1w0txx8h2m"]
+
+[ext_resource type="Script" uid="uid://c30b7gfdkw1pk" path="res://scripts/archer.gd" id="1_b0l3x"]
+[ext_resource type="PackedScene" uid="uid://bc7yml6xnqk5b" path="res://scenes/arrow.tscn" id="2_cctdm"]
+[ext_resource type="SpriteFrames" uid="uid://xv637hluo4bj" path="res://assets/sprites/00_Humans/archer_frames.tres" id="2_orquw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cctdm"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ejvcm"]
+radius = 32.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c85qa"]
+
+[node name="Archer" type="CharacterBody2D" unique_id=97996806 node_paths=PackedStringArray("arrow_spawn_point")]
+script = ExtResource("1_b0l3x")
+arrow_scene = ExtResource("2_cctdm")
+arrow_spawn_point = NodePath("ArrowSpawnPoint")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1826361287]
+sprite_frames = ExtResource("2_orquw")
+animation = &"Idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1073012038]
+shape = SubResource("RectangleShape2D_cctdm")
+
+[node name="ArrowSpawnPoint" type="Node2D" parent="." unique_id=537652828]
+position = Vector2(10, -4)
+
+[node name="HideDetector" type="Area2D" parent="." unique_id=1514600905]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HideDetector" unique_id=1061425587]
+shape = SubResource("CircleShape2D_ejvcm")
+
+[node name="DoorDetector" type="Area2D" parent="." unique_id=1553790655]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDetector" unique_id=248706314]
+shape = SubResource("RectangleShape2D_c85qa")
